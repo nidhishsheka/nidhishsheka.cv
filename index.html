@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!--
+  Dear programmer:
+  When I wrote this code, only god and I knew how it worked.
+  Now, only god knows it.
+  If you try to optimise it and it fails (it will),
+  please increase this counter as a warning for the next person:
+
+  total_hours_wasted_here = 0
+
+  #6174_hn.sheka
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nidhish Sheka</title>
+<meta name="description" content="Nidhish Sheka — co-founder of ReLiCycle. I take things apart until I understand them, then build. Battery materials, AI and climate software.">
+<link rel="canonical" href="https://nidhishsheka.cv/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nidhishsheka.cv/">
+<meta property="og:title" content="Nidhish Sheka">
+<meta property="og:description" content="I take things apart until I understand them. Then I build.">
+<meta property="og:image" content="https://nidhishsheka.cv/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D0D0C'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='38' fill='%23ECE9E1'%3En%3C/text%3E%3Ccircle cx='47' cy='44' r='3.5' fill='%23F2B544'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0D0C; --bg-2:#141412; --ink:#ECE9E1; --dim:#9C998F; --faint:#5E5C56;
+    --rule:#262522; --grid:rgba(236,233,225,.035); --amber:#F2B544;
+    --serif:"Instrument Serif", Georgia, serif;
+    --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --sans:"IBM Plex Sans", system-ui, sans-serif;
+    --max:1180px; --g:clamp(20px,5vw,56px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16.5px; line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:32px 32px;
+  }
+  ::selection{background:var(--amber);color:var(--bg)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+  .up{text-transform:uppercase;letter-spacing:.12em}
+  .dim{color:var(--dim)} .faint{color:var(--faint)} .amber{color:var(--amber)}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto 0;z-index:30;mix-blend-mode:normal}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  header .bar{position:absolute;inset:0;background:linear-gradient(var(--bg) 40%, transparent);pointer-events:none}
+  header nav{display:flex;gap:26px;position:relative}
+  header nav a{color:var(--dim);transition:color .2s}
+  header nav a:hover{color:var(--amber)}
+  header .id{position:relative}
+
+  /* hero */
+  .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 56px;position:relative}
+  .hero .margin{position:absolute;top:120px;right:var(--g);text-align:right;line-height:2}
+  .hero .label{margin-bottom:18px}
+  .hero h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(64px,13.5vw,200px);line-height:.86;letter-spacing:-.035em;
+  }
+  .hero h1 .s{display:block;padding-left:.9em}
+  .hero h1 .dot{color:var(--amber)}
+  .hero .say{
+    display:grid;grid-template-columns:1fr 1fr;gap:var(--g);margin-top:48px;padding-top:24px;border-top:1px solid var(--rule);
+  }
+  .hero .say p.big{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);line-height:1.2}
+  .hero .say p.big em{color:var(--amber);font-style:italic}
+  .hero .say ul{list-style:none;align-self:end}
+  .hero .say li{display:grid;grid-template-columns:110px 1fr;padding:9px 0;border-bottom:1px dashed var(--rule)}
+  .hero .say li:first-child{border-top:1px dashed var(--rule)}
+  .cursor{display:inline-block;width:.55em;height:1.05em;background:var(--amber);vertical-align:-.15em;margin-left:4px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* sections */
+  section.sec{padding:clamp(88px,12vh,150px) 0;border-top:1px solid var(--rule);position:relative}
+  .head{display:grid;grid-template-columns:220px 1fr;gap:32px;margin-bottom:64px}
+  .head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-.02em}
+  .head h2 em{color:var(--dim)}
+  .head .sub{grid-column:2;color:var(--dim);max-width:56ch}
+
+  /* entries */
+  .entry{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:56px 0;border-top:1px solid var(--rule)}
+  .entry:last-child{border-bottom:1px solid var(--rule)}
+  .entry aside{line-height:2.1}
+  .entry aside .no{font-family:var(--serif);font-size:64px;line-height:1;color:var(--faint);display:block;margin-bottom:14px}
+  .entry aside .row{display:flex;gap:10px}
+  .entry aside .row b{font-weight:400;color:var(--faint);min-width:58px}
+  .st{display:inline-flex;align-items:center;gap:8px}
+  .st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+  .st.concept::before{background:transparent;border:1px dashed var(--dim);box-shadow:none}
+  .entry h3{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,60px);line-height:1;letter-spacing:-.02em}
+  .entry .tags{margin:14px 0 28px}
+  .entry .body{max-width:64ch}
+  .entry .body p + p{margin-top:16px}
+  .entry .body p.lead{font-family:var(--serif);font-size:clamp(21px,2vw,25px);line-height:1.4;color:var(--ink)}
+  .entry .body p.after{color:var(--dim)}
+  .entry .foot{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{font-family:var(--mono);font-size:11px;padding:4px 10px;border:1px solid var(--rule);color:var(--dim);border-radius:2px;background:var(--bg-2)}
+  .go{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--amber);border-bottom:1px solid transparent;transition:border-color .2s}
+  .go:hover{border-color:var(--amber)}
+  .go.off{color:var(--faint);pointer-events:none}
+
+  /* interests */
+  .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule)}
+  .q{padding:40px 40px 44px 0;border-bottom:1px solid var(--rule);position:relative}
+  .q:nth-child(odd){border-right:1px solid var(--rule)}
+  .q:nth-child(even){padding-left:40px;padding-right:0}
+  .q .eq{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--amber);display:block;margin:18px 0 6px;min-height:40px}
+  .q h4{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;margin-bottom:12px}
+  .q p{color:var(--dim);max-width:48ch;font-size:15.5px}
+  .closing{margin-top:56px;display:grid;grid-template-columns:220px 1fr;gap:32px}
+  .closing p{font-family:var(--serif);font-size:clamp(24px,2.8vw,36px);line-height:1.25;max-width:26em}
+  .closing p em{color:var(--amber)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:220px 1fr;gap:32px}
+  .about .txt p{font-size:clamp(17px,1.5vw,19px);max-width:60ch}
+  .about .txt p + p{margin-top:18px}
+  .about .txt p.q2{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.3;color:var(--ink);margin-top:40px;padding-left:24px;border-left:2px solid var(--amber)}
+  .about .txt .people{margin-top:36px}
+
+  /* contact */
+  .contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(52px,9vw,128px);line-height:.92;letter-spacing:-.03em}
+  .contact h2 em{color:var(--amber)}
+  .clinks{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+  .clinks a{padding:26px 0;display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:14px;transition:color .2s, padding .3s}
+  .clinks a + a{padding-left:28px;border-left:1px solid var(--rule)}
+  .clinks a:hover{color:var(--amber)}
+  footer{padding:40px 0 48px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cursor{animation:none}html{scroll-behavior:auto}}
+
+  @media (max-width:860px){
+    header nav a.h{display:none}
+    .hero .margin{display:none}
+    .hero h1 .s{padding-left:0}
+    .hero .say{grid-template-columns:1fr;gap:28px}
+    .head,.entry,.about,.closing{grid-template-columns:1fr;gap:16px}
+    .head .sub{grid-column:1}
+    .entry aside{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+    .entry aside .no{font-size:40px;margin:0 8px 0 0}
+    .qs{grid-template-columns:1fr}
+    .q,.q:nth-child(even){padding:32px 0;border-right:none}
+    .clinks{grid-template-columns:1fr}
+    .clinks a + a{padding-left:0;border-left:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar"></div>
+  <div class="wrap mono">
+    <a href="#" class="id">nidhishsheka<span class="amber">.cv</span></a>
+    <nav>
+      <a href="#work">work</a>
+      <a href="#ideas" class="h">ideas</a>
+      <a href="#about" class="h">about</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="margin mono faint">
+      lat 13.34° N · long 74.74° E<br>
+      udupi, india<br>
+      <span class="amber">e<sup>iπ</sup> + 1 = 0</span>
+    </div>
+    <div class="wrap">
+      <p class="label mono up dim rv">Field notes of</p>
+      <h1 class="rv">Nidhish<span class="s">Sheka<span class="dot">.</span></span></h1>
+      <div class="say">
+        <p class="big rv">I take things apart until I understand them. <em>Then I build.</em><span class="cursor" aria-hidden="true"></span></p>
+        <ul class="mono rv">
+          <li><span class="faint">building</span><span>ReLiCycle, battery metals for India</span></li>
+          <li><span class="faint">making</span><span>CarbonX, a carbon credit market</span></li>
+          <li><span class="faint">studying</span><span>Information Science, NMAMIT</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="mono up dim">§ 01 &nbsp;Work</span>
+        <h2>Things I've built, <em>and things I'm building.</em></h2>
+        <p class="sub">Not everything here is finished. Each entry says honestly where it stands.</p>
+      </div>
+
+      <article class="entry rv">
+        <aside class="mono">
+          <span class="no">01</span>
+          <div class="row"><b>status</b><span class="st">ongoing</span></div>
+          <div class="row"><b>role</b><span>co-founder</span></div>
+          <div class="row"><b>area</b><span>ops &amp; strategy</span></div>
+        </aside>
+        <div>
+          <h3>ReLiCycle</h3>
+          <p class="tags mono up dim">energy · materials · circular economy</p>
+          <div class="body">
+            <p class="lead">Crack open a dead battery and it looks like ruin: a fine black powder we call black mass. But inside that powder are lithium, nickel, cobalt and manganese, metals someone dug out of the earth on the other side of the world, now sitting in a jar on our lab bench.</p>
+            <p>What got me is how alike those metals are. Nickel and cobalt sit next to each other on the periodic table and behave like near-twins. To separate them you have to coax each one out of solution under exactly the right conditions. Shift the pH a little, change the phase it meets, and one metal walks away while its twin stays behind. Stage by stage, a murky grey liquid turns into crystals: green, rose, pale pink, white. The first time I saw that, chemistry stopped being a subject.</p>
+            <p class="after">My side is making it real: what every batch costs, where the material goes, who buys it, and how a country that imports almost all of its battery metals can start recovering its own. Recycling is where we start. Cathode materials, and one day cells, are where we're headed.</p>
+          </div>
+          <div class="foot">
+            <span class="chip">lab validation</span><span class="chip">nitte startup challenge 2026</span>
+            <a class="go" href="https://nidhishsheka.github.io/relicycle.github.io/" target="_blank" rel="noopener">visit relicycle →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry rv">
+        <aside class="mono">
+          <span class="no">02</span>
+          <div class="row"><b>status</b><span class="st">ongoing</span></div>
+          <div class="row"><b>role</b><span>builder</span></div>
+          <div class="row"><b>stack</b><span>flask · ml</span></div>
+        </aside>
+        <div>
+          <h3>CarbonX</h3>
+          <p class="tags mono up dim">climate · machine learning · markets</p>
+          <div class="body">
+            <p class="lead">It started with one rule: every company must be carbon-neutral by the end of the year. Fall short and you buy credits from someone who did better. Do better and you sell. Once nobody is left in deficit, whatever surplus remains rolls into next year. A whole economy, closed in four sentences.</p>
+            <p>What I love is how much a rule that simple demands underneath. In a real market, two buyers can reach for the same credit in the same instant, and I found exactly that race condition hiding in my own buying logic. Fixing it taught me more about transactions than any lecture. Then there was the model that predicted beautifully in training and quietly drifted in production, because the features it learned from weren't the ones it was being served. Bugs like that don't crash. They just lie to you. Hunting them down turned out to be my favourite part.</p>
+            <p class="after">Now it's growing up: emissions baselines estimated with ML on real grid data, a proper architecture, and a research paper on the whole system.</p>
+          </div>
+          <div class="foot">
+            <span class="chip">flask</span><span class="chip">sqlite</span><span class="chip">python ml</span><span class="chip">cea grid data</span><span class="chip">devbrains awards 2026</span>
+            <a class="go" href="https://github.com/nidhishsheka/CarbonX" target="_blank" rel="noopener">source →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry rv">
+        <aside class="mono">
+          <span class="no">03</span>
+          <div class="row"><b>status</b><span class="st concept">concept</span></div>
+          <div class="row"><b>license</b><span>open source</span></div>
+        </aside>
+        <div>
+          <h3>Food scanner</h3>
+          <p class="tags mono up dim">health · open source</p>
+          <div class="body">
+            <p class="lead">Every packet in a supermarket is talking to you, in the smallest font it legally can. Sugar hiding under three different names. Serving sizes chosen so the numbers look smaller than what you'll actually eat.</p>
+            <p>I want a phone camera to cut straight through that. Scan the barcode and see plainly what's inside: the nutrition, an honest score, what's good, what isn't, and what to pick instead. No ads, no business model. Open source, because something like this should simply exist.</p>
+          </div>
+          <div class="foot"><span class="chip">open source</span>
+            <a class="go" href="https://github.com/nidhishsheka/food-scanner" target="_blank" rel="noopener">source →</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- IDEAS -->
+  <section class="sec" id="ideas">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="mono up dim">§ 02 &nbsp;Ideas</span>
+        <h2>The ideas that <em>won't leave me alone.</em></h2>
+        <p class="sub">Not expertise. Fascinations, at various stages of understanding.</p>
+      </div>
+      <div class="qs">
+        <div class="q rv">
+          <span class="mono up faint">scientific ml</span>
+          <span class="eq">𝒢 : a ↦ u</span>
+          <h4>Learning a function, not a number</h4>
+          <p>Most neural networks map numbers to numbers. A Fourier Neural Operator learns to map whole functions to functions, an entire flow field or temperature map at once, and it does its thinking in frequency space, where physics tends to be simpler. Train it on a coarse grid, ask it about a finer one, and it still answers. That still feels a little unfair.</p>
+        </div>
+        <div class="q rv">
+          <span class="mono up faint">quantum computation</span>
+          <span class="eq">U(θ)|0⟩ = |ψ⟩</span>
+          <h4>Computing with |ψ⟩</h4>
+          <p>A variational quantum circuit is a strange hybrid: a quantum state shaped by gates whose angles a classical optimiser keeps nudging. It's machine learning where the parameters are rotations. Dirac's notation makes it look effortless. It isn't, and that's exactly why I can't stop thinking about it.</p>
+        </div>
+        <div class="q rv">
+          <span class="mono up faint">energy &amp; materials</span>
+          <span class="eq">Li⁺ ⇌ e⁻</span>
+          <h4>Taking a battery apart</h4>
+          <p>A lithium-ion cell is one of the most quietly sophisticated objects any of us own: layered crystals, ions shuttling back and forth thousands of times. Getting the metals back out is as elegant as putting them in. For a country that imports most of its battery materials, it's also a question of independence.</p>
+        </div>
+        <div class="q rv">
+          <span class="mono up faint">intelligence</span>
+          <span class="eq">P(answer | evidence)</span>
+          <h4>Machines that know what they don't know</h4>
+          <p>A language model can answer anything, and that's the problem. What fascinates me is grounding: getting a system to retrieve, reason over real sources and admit uncertainty, so it's most trustworthy exactly when it matters.</p>
+        </div>
+      </div>
+      <div class="closing rv">
+        <span class="mono up faint">underneath</span>
+        <p>And under all of it, the mathematics. Euler wrote <em>e<sup>iπ</sup> + 1 = 0</em> and tied together five numbers that had no business being related. I'm still chasing that feeling.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <span class="mono up dim rv">§ 03 &nbsp;About</span>
+      <div class="txt">
+        <p class="rv">I'm Nidhish, an Information Science &amp; Engineering student at NMAM Institute of Technology, Nitte, and one half of the team behind ReLiCycle.</p>
+        <p class="rv">I don't like stopping at the surface of things. Whether it's a separation step, a race condition or a proof, I want to understand why it works before I trust it. Then I want to build something with it. Most of my work lives in the gap between those two moments.</p>
+        <p class="rv">I care about craft, precision, and building things for India that are actually useful to the people who use them.</p>
+        <p class="q2 rv">“Not everything I explore needs to become a product. Some things are worth doing simply because they deserve to exist.”</p>
+        <p class="people mono dim rv">Euler · Schrödinger · Heisenberg · Dirac, the people I keep returning to.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <span class="mono up dim rv">§ 04 &nbsp;Contact</span>
+      <h2 class="rv" style="margin-top:24px">Building something<br>interesting? <em>Let's talk.</em></h2>
+      <div class="clinks rv">
+        <a href="mailto:hnsheka.career@gmail.com"><span>email</span><span>→</span></a>
+        <a href="https://www.linkedin.com/in/h-nidhish-sheka-45329a385" target="_blank" rel="noopener"><span>linkedin</span><span>→</span></a>
+        <a href="https://github.com/nidhishsheka" target="_blank" rel="noopener"><span>github</span><span>→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono faint">
+    <span>© <span id="yr">2026</span> H Nidhish Sheka</span>
+    <span>still curious. still building.</span>
+    <span>#6174_hn.sheka</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px', threshold:.06});
+  els.forEach((el, i) => { if (el.closest('.hero')) el.style.transitionDelay = (i * 110) + 'ms'; io.observe(el); });
+})();
+</script>
+</body>
+</html>
